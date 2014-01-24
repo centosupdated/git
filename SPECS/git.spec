@@ -51,7 +51,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -643,6 +643,12 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.8.3.1-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.8.3.1-3
+- Mass rebuild 2013-12-27
+
 * Fri Jun 14 2013 Todd Zullinger <tmz@pobox.com> - 1.8.3.1-1
 - Update to 1.8.3.1
 - Add bzr and hg subpackages, thanks to Michael Scherer (#974800)
