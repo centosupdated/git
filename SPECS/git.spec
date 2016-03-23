@@ -51,7 +51,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        6%{?dist}
+Release:        6%{?dist}.1
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -82,6 +82,9 @@ Patch8:         0002-transport-add-a-protocol-whitelist-environment-varia.patch
 Patch9:         0003-transport-refactor-protocol-whitelist-code.patch
 Patch10:        0004-http-limit-redirection-to-protocol-whitelist.patch
 Patch11:        0005-http-limit-redirection-depth.patch
+
+#CVE
+Patch12:        0001-Fix-CVE-2016-2315-CVE-2016-2324.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -330,6 +333,7 @@ Requires:       emacs-git = %{version}-%{release}
 %patch9 -p1
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
 
 %if %{use_prebuilt_docs}
 mkdir -p prebuilt_docs/{html,man}
@@ -655,6 +659,10 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Fri Mar 18 2016 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-6.1
+- fix heap overflow CVE-2016-2315 CVE-2016-2324
+  Resolves: #1318254
+
 * Wed Oct 28 2015 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-6
 - fix arbitrary code execution via crafted URLs
   Resolves: #1274737
