@@ -51,7 +51,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        6%{?dist}.1
+Release:        11%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -83,8 +83,12 @@ Patch9:         0003-transport-refactor-protocol-whitelist-code.patch
 Patch10:        0004-http-limit-redirection-to-protocol-whitelist.patch
 Patch11:        0005-http-limit-redirection-depth.patch
 
-#CVE
+Patch13:        0001-http-control-GSSAPI-credential-delegation.patch
+
+# CVE
 Patch12:        0001-Fix-CVE-2016-2315-CVE-2016-2324.patch
+Patch14:        0007-git-prompt.patch
+Patch15:        0008-Fix-CVE-2017-8386.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -334,6 +338,9 @@ Requires:       emacs-git = %{version}-%{release}
 %patch10 -p1
 %patch11 -p1
 %patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
 
 %if %{use_prebuilt_docs}
 mkdir -p prebuilt_docs/{html,man}
@@ -659,9 +666,26 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
-* Fri Mar 18 2016 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-6.1
+* Wed May 17 2017 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-11
+- dissalow repo names beginning with dash
+  Resolves: CVE-2017-8386
+
+* Wed Mar 29 2017 Petr Stodulka <pstodulk@redhat.com> -1.8.3.1-10
+- do not put unsanitized branch names in $PS1
+  Resolves: CVE-2014-9938
+
+* Fri Feb 24 2017 Petr Stodulka <pstodulk@redhat.com> -1.8.3.1-9
+- add control of GSSAPI credential delegation to enable HTTP(S)-SSO
+  authentication
+  Resolves: #1369173
+
+* Sat Mar 19 2016 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-8
+- remove needles check of xmalloc from previous patch
+  Resolves: #1318255
+
+* Fri Mar 18 2016 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-7
 - fix heap overflow CVE-2016-2315 CVE-2016-2324
-  Resolves: #1318254
+  Resolves: #1318255
 
 * Wed Oct 28 2015 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-6
 - fix arbitrary code execution via crafted URLs
