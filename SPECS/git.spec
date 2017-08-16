@@ -51,7 +51,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -89,6 +89,7 @@ Patch13:        0001-http-control-GSSAPI-credential-delegation.patch
 Patch12:        0001-Fix-CVE-2016-2315-CVE-2016-2324.patch
 Patch14:        0007-git-prompt.patch
 Patch15:        0008-Fix-CVE-2017-8386.patch
+Patch16:        git-cve-2017-1000117.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -341,6 +342,7 @@ Requires:       emacs-git = %{version}-%{release}
 %patch13 -p1
 %patch14 -p1
 %patch15 -p1
+%patch16 -p1
 
 %if %{use_prebuilt_docs}
 mkdir -p prebuilt_docs/{html,man}
@@ -666,6 +668,10 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Fri Aug 11 2017 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-12
+- prevent command injection via malicious ssh URLs
+  Resolves: CVE-2017-1000117
+
 * Wed May 17 2017 Petr Stodulka <pstodulk@redhat.com> - 1.8.3.1-11
 - dissalow repo names beginning with dash
   Resolves: CVE-2017-8386
