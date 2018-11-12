@@ -25,7 +25,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        19%{?dist}
+Release:        20%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -65,6 +65,8 @@ Patch15:        0008-Fix-CVE-2017-8386.patch
 Patch16:        git-cve-2017-1000117.patch
 Patch19:        git-cve-2018-11235.patch
 Patch20:        0001-Switch-git-instaweb-default-to-apache.patch
+Patch21:        git-cve-2018-17456.patch
+Patch22:        git-cve-2018-17456-tests.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -317,8 +319,10 @@ Requires:       gnome-keyring
 %patch18 -p1
 %patch19 -p1
 %patch20 -p1
+%patch21 -p1
+%patch22 -p1
 
-chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh
+chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh t/t7416-submodule-dash-url.sh t/t7417-submodule-path-url.sh
 
 # Use these same options for every invocation of 'make'.
 # Otherwise it will rebuild in %%install due to flags changes.
@@ -633,6 +637,11 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Fri Oct 19 2018 Pavel Cahyna <pcahyna@redhat.com> - 1.8.3.1-20
+- Fix CVE-2018-17456: arbitrary code execution via .gitmodules
+  Thanks to Jonathan Nieder <jrnieder@gmail.com> for backporting to 2.1.x
+  and to Steve Beattie <sbeattie@ubuntu.com> for backporting to 1.9.1
+
 * Wed Aug 29 2018 Sebastian Kisela <skisela@redhat.com> - 1.8.3.1-19
 - Fix httpd modules path to be independent from system architecture.
 Upstream commit: 1976311aa285549599e5a451d7ad72b55a2b60e2
