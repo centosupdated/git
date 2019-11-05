@@ -103,7 +103,7 @@
 
 Name:           %{?scl_prefix}git
 Version:        2.18.1
-Release:        3%{?rcrev}%{?dist}
+Release:        4%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 URL:            https://git-scm.com/
@@ -148,6 +148,8 @@ Patch5:         0001-config-document-value-2-for-protocol.version.patch
 # https://bugzilla.redhat.com/1653143
 # https://github.com/git/git/commit/321fd82389.patch
 Patch7:         0001-run-command-mark-path-lookup-errors-with-ENOENT.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1619113
+Patch8:         git-2.18.1-core-crypto-hmac.patch
 
 %if %{with docs}
 BuildRequires:  asciidoc >= 8.4.1
@@ -492,6 +494,7 @@ cat << \EOF > config.mak
 V = 1
 CFLAGS = %{optflags}
 LDFLAGS = %{__global_ldflags}
+LIBS = ${LIBS}
 NEEDS_CRYPTO_WITH_SSL = 1
 USE_LIBPCRE = 1
 ETC_GITCONFIG = %{_sysconfdir}/gitconfig
@@ -958,6 +961,10 @@ make test || ./print-failed-test-output
 %{?with_docs:%{_pkgdocdir}/git-instaweb.html}
 
 %changelog
+* Tue Jun 11 2019 Marcel Plch <mplch@redhat.com> - 2.18.1-4
+- Use HMAC from libcrypto instead of git's implementation
+- Resolves: rhbz#1619113
+
 * Tue Dec 11 2018 Pavel Cahyna <pcahyna@redhat.com> - 2.18.1-3
 - apply upstream run-command PATH fix (CVE-2018-19486)
 - config: document value 2 for protocol.version (upstream patch)
