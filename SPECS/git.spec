@@ -102,8 +102,8 @@
 #global rcrev   .rc0
 
 Name:           %{?scl_prefix}git
-Version:        2.18.1
-Release:        4%{?rcrev}%{?dist}
+Version:        2.18.2
+Release:        1%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 URL:            https://git-scm.com/
@@ -961,6 +961,13 @@ make test || ./print-failed-test-output
 %{?with_docs:%{_pkgdocdir}/git-instaweb.html}
 
 %changelog
+* Tue Dec 17 2019 Ondrej Pohorelsky <opohorel@redhat.com> - 2.18.2-1
+- Update to release 2.18.2
+- Remote code execution in recursive clones with nested submodules
+  Resolves: CVE-2019-1387
+- Fixes CVE-2019-1348, CVE-2019-1349, CVE-2019-1350, CVE-2019-1351,
+  CVE-2019-1352, CVE-2019-1353, CVE-2019-1354
+
 * Tue Jun 11 2019 Marcel Plch <mplch@redhat.com> - 2.18.1-4
 - Use HMAC from libcrypto instead of git's implementation
 - Resolves: rhbz#1619113
