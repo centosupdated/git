@@ -25,7 +25,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        21%{?dist}
+Release:        22%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -69,6 +69,8 @@ Patch21:        git-cve-2018-17456.patch
 Patch22:        git-cve-2018-17456-tests.patch
 # https://repo.or.cz/git/debian.git/commit/392f99a5d2174e6124f829d034bac6755c33119d
 Patch23:        git-cve-2019-1387.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1822020
+Patch24:        git-cve-2020-5260.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -324,6 +326,7 @@ Requires:       gnome-keyring
 %patch21 -p1
 %patch22 -p1
 %patch23 -p1
+%patch24 -p1
 
 chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh t/t7416-submodule-dash-url.sh t/t7417-submodule-path-url.sh
 
@@ -640,6 +643,15 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Thu Apr 9 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 1.8.3.1-22    
+- Crafted URL containing new lines can cause credential leak  
+- Resolves: CVE-2020-5260
+
+* Wed  Dec 18 2019 Ondrej Pohorelsky <opohorel@redhat.com> - 1.8.3.1-21
+- Fix CVE-2019-1387: remote code execution in recursive clones with nested
+  submodules
+  Resolves: CVE-2019-1387
+
 * Fri Oct 19 2018 Pavel Cahyna <pcahyna@redhat.com> - 1.8.3.1-20
 - Fix CVE-2018-17456: arbitrary code execution via .gitmodules
   Thanks to Jonathan Nieder <jrnieder@gmail.com> for backporting to 2.1.x
