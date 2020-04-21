@@ -103,7 +103,7 @@
 
 Name:           %{?scl_prefix}git
 Version:        2.18.2
-Release:        1%{?rcrev}%{?dist}
+Release:        2%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 URL:            https://git-scm.com/
@@ -150,6 +150,9 @@ Patch5:         0001-config-document-value-2-for-protocol.version.patch
 Patch7:         0001-run-command-mark-path-lookup-errors-with-ENOENT.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1619113
 Patch8:         git-2.18.1-core-crypto-hmac.patch
+# CVE-2020-5260
+# https://bugzilla.redhat.com/show_bug.cgi?id=1822020
+Patch9:         git-cve-2020-5260.patch
 
 %if %{with docs}
 BuildRequires:  asciidoc >= 8.4.1
@@ -961,6 +964,10 @@ make test || ./print-failed-test-output
 %{?with_docs:%{_pkgdocdir}/git-instaweb.html}
 
 %changelog
+* Thu Apr 9 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 2.18.2-2
+- Crafted URL containing new lines can cause credential leak  
+- Resolves: CVE-2020-5260
+
 * Tue Dec 17 2019 Ondrej Pohorelsky <opohorel@redhat.com> - 2.18.2-1
 - Update to release 2.18.2
 - Remote code execution in recursive clones with nested submodules
