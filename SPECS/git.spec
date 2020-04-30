@@ -102,7 +102,7 @@
 #global rcrev   .rc0
 
 Name:           %{?scl_prefix}git
-Version:        2.18.2
+Version:        2.18.4
 Release:        2%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
@@ -150,9 +150,6 @@ Patch5:         0001-config-document-value-2-for-protocol.version.patch
 Patch7:         0001-run-command-mark-path-lookup-errors-with-ENOENT.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1619113
 Patch8:         git-2.18.1-core-crypto-hmac.patch
-# CVE-2020-5260
-# https://bugzilla.redhat.com/show_bug.cgi?id=1822020
-Patch9:         git-cve-2020-5260.patch
 
 %if %{with docs}
 BuildRequires:  asciidoc >= 8.4.1
@@ -964,6 +961,10 @@ make test || ./print-failed-test-output
 %{?with_docs:%{_pkgdocdir}/git-instaweb.html}
 
 %changelog
+* Wed Apr 22 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 2.18.4-2
+- Update to release 2.18.4
+- Resolves: CVE-2020-11008
+
 * Thu Apr 9 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 2.18.2-2
 - Crafted URL containing new lines can cause credential leak  
 - Resolves: CVE-2020-5260
@@ -972,7 +973,7 @@ make test || ./print-failed-test-output
 - Update to release 2.18.2
 - Remote code execution in recursive clones with nested submodules
   Resolves: CVE-2019-1387
-- Fixes CVE-2019-1348, CVE-2019-1349, CVE-2019-1350, CVE-2019-1351,
+- Fixes CVE-2019-1348, CVE-2019-1349, CVE-2019-1350, CVE-2019-1351,	
   CVE-2019-1352, CVE-2019-1353, CVE-2019-1354
 
 * Tue Jun 11 2019 Marcel Plch <mplch@redhat.com> - 2.18.1-4
