@@ -25,7 +25,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        20%{?dist}
+Release:        21%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -67,6 +67,8 @@ Patch19:        git-cve-2018-11235.patch
 Patch20:        0001-Switch-git-instaweb-default-to-apache.patch
 Patch21:        git-cve-2018-17456.patch
 Patch22:        git-cve-2018-17456-tests.patch
+# https://repo.or.cz/git/debian.git/commit/392f99a5d2174e6124f829d034bac6755c33119d
+Patch23:        git-cve-2019-1387.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -321,6 +323,7 @@ Requires:       gnome-keyring
 %patch20 -p1
 %patch21 -p1
 %patch22 -p1
+%patch23 -p1
 
 chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh t/t7416-submodule-dash-url.sh t/t7417-submodule-path-url.sh
 
