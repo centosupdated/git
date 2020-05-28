@@ -25,7 +25,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        22%{?dist}
+Release:        23%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -71,6 +71,24 @@ Patch22:        git-cve-2018-17456-tests.patch
 Patch23:        git-cve-2019-1387.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1822020
 Patch24:        git-cve-2020-5260.patch
+# Fix CVE-2020-11008: Crafted URL containing new lines, empty host or lacks
+# a scheme can cause credential leak.
+# https://bugzilla.redhat.com/show_bug.cgi?id=1826001
+# The fix includes all patches from:
+# https://github.com/git/git/compare/v2.17.4...v2.17.5
+# except a88dbd2 and df5be6d. The patches differs from their upstream versions
+# several things:
+# 1) `BUG()` macro is not supported yet and it is replaced by call to
+#    `die("BUG: ...` which used to be common pattern.
+# 2) the `skip_prefix` has older signature and does not return boolean yet.
+# 3) `git -C dst` is not supported yet and it is replaced by `cd dst`.
+# 4) `grep gitmodulesUrl` is replaced by grep for a related string, because
+#    these IDs were introduced in later versions.
+# 5) t/t5550-http-fetch.sh was renamed to t/t5550-http-fetch-dumb.sh in later
+#    versions.
+# On top of that, there are included commit 9566231, c716fe4 and 07259e7,
+# which provides necessary plumbing.
+Patch25:        git-2.17.15-CVE-2020-11008.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -327,6 +345,7 @@ Requires:       gnome-keyring
 %patch22 -p1
 %patch23 -p1
 %patch24 -p1
+%patch25 -p1
 
 chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh t/t7416-submodule-dash-url.sh t/t7417-submodule-path-url.sh
 
@@ -643,6 +662,11 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Mon May 25 2020 Vít Ondruch <vondruch@redhat.com> - 1.8.3.1-23
+- Prevent crafted URL containing new lines, empty host or lacks a scheme
+  to cause credential leak.
+  Resolves: CVE-2020-11008
+
 * Thu Apr 9 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 1.8.3.1-22    
 - Crafted URL containing new lines can cause credential leak  
 - Resolves: CVE-2020-5260
