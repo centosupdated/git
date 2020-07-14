@@ -89,7 +89,7 @@
 #global rcrev   .rc0
 
 Name:           git
-Version:        2.26.2
+Version:        2.27.0
 Release:        1%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
@@ -121,16 +121,9 @@ Source99:       print-failed-test-output
 
 # https://bugzilla.redhat.com/490602
 Patch0:         git-cvsimport-Ignore-cvsps-2.2b1-Branches-output.patch
-
-# Fix issue with fast-forward rebases when rebase.abbreviateCommands is set
-# https://lore.kernel.org/git/9b4bc756764d87c9f34c11e6ec2fc6482f531805.camel@gmail.com/
-# https://github.com/git/git/commit/68e7090f31
-Patch1:         0001-sequencer-don-t-abbreviate-a-command-if-it-doesn-t-h.patch
-# https://github.com/git/git/commit/de9f1d3ef4
-Patch2:         0002-t3432-test-merge-with-rebase.abbreviateCommands-true.patch
-Patch3:         0001-Switch-git-instaweb-default-to-apache-2.26.2.patch
+Patch1:         0001-Switch-git-instaweb-default-to-apache-2.26.2.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1619113
-Patch4:         git-2.26.2-core-crypto-hmac.patch
+Patch2:         git-2.27.0-core-crypto-hmac.patch
 
 %if %{with docs}
 # pod2man is needed to build Git.3pm
@@ -1068,6 +1061,10 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Thu Jun 11 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 2.27.0-1
+- Update to release 2.27.0
+- Resolves: rhbz#1825114
+
 * Tue May 26 2020 Ondrej Pohorelsky <opohorel@redhat.com> - 2.26.2-1
 - Update to release 2.26.2
 - Resolves: rhbz#1825114

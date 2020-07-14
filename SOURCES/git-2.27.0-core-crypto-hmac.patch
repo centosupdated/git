@@ -1,21 +1,21 @@
 diff -ur a/builtin/receive-pack.c b/builtin/receive-pack.c
---- a/builtin/receive-pack.c	2020-04-20 17:52:30.000000000 +0200
-+++ b/builtin/receive-pack.c	2020-05-26 16:03:25.809849961 +0200
-@@ -28,6 +28,8 @@
- #include "protocol.h"
+--- a/builtin/receive-pack.c	2020-06-01 17:49:27.000000000 +0200
++++ b/builtin/receive-pack.c	2020-06-15 15:28:48.149268576 +0200
+@@ -29,6 +29,8 @@
  #include "commit-reach.h"
  #include "worktree.h"
+ #include "shallow.h"
 +#include <openssl/hmac.h>	
 +#include <openssl/evp.h>
  
  static const char * const receive_pack_usage[] = {
  	N_("git receive-pack <git-dir>"),
-@@ -418,43 +420,11 @@
+@@ -419,43 +421,11 @@
  	return 0;
  }
  
--static void hmac(unsigned char *out,
-+static inline void hmac(unsigned char *out,
+-static void hmac_hash(unsigned char *out,
++static inline void hmac_hash(unsigned char *out,
  		      const char *key_in, size_t key_len,
  		      const char *text, size_t text_len)
  {
@@ -57,9 +57,9 @@ diff -ur a/builtin/receive-pack.c b/builtin/receive-pack.c
  
  static char *prepare_push_cert_nonce(const char *path, timestamp_t stamp)
 diff -ur a/Makefile b/Makefile
---- a/Makefile	2020-04-20 17:52:30.000000000 +0200
-+++ b/Makefile	2020-05-26 16:04:48.672551647 +0200
-@@ -1832,6 +1832,8 @@
+--- a/Makefile	2020-06-01 17:49:27.000000000 +0200
++++ b/Makefile	2020-06-15 15:00:45.212758547 +0200
+@@ -1830,6 +1830,8 @@
  	BASIC_CFLAGS += -DHAVE_GETDELIM
  endif
  
