@@ -90,7 +90,7 @@
 
 Name:           git
 Version:        2.31.1
-Release:        2%{?rcrev}%{?dist}
+Release:        3%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 URL:            https://git-scm.com/
@@ -124,6 +124,18 @@ Patch0:         git-cvsimport-Ignore-cvsps-2.2b1-Branches-output.patch
 Patch1:         0001-Switch-git-instaweb-default-to-apache-2.26.2.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1619113
 Patch2:         git-2.27.0-core-crypto-hmac.patch
+# https://bugzilla.redhat.com/2162069
+Patch3:         git-2.31.1-cve-2022-23521-cve-2022-41903.patch
+
+# https://bugzilla.redhat.com/2114531
+# tests: try harder to find open ports for apache, git, and svn
+#
+# https://github.com/tmzullinger/git/commit/aedeaaf788
+Patch4:         0001-t-lib-httpd-try-harder-to-find-a-port-for-apache.patch
+# https://github.com/tmzullinger/git/commit/16750d024c
+Patch5:         0002-t-lib-git-daemon-try-harder-to-find-a-port.patch
+# https://github.com/tmzullinger/git/commit/aa5105dc11
+Patch6:         t-lib-git-svn-try-harder-to-find-a-port-2.31.1.patch
 
 %if %{with docs}
 # pod2man is needed to build Git.3pm
@@ -1068,6 +1080,11 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Wed Jan 25 2023 Ondřej Pohořelský <opohorel@redhat.com> - 2.31.1-3
+- Fixes CVE-2022-23521 and CVE-2022-41903
+- Tests: try harder to find open ports for apache, git, and svn
+- Resolves: #2162063
+
 * Thu Nov 25 2021 Ondrej Pohorelsky <opohorel@redhat.com> - 2.31.1-2
 - Remove perl(Email::Valid) require from git-email
 - Related: rhbz#2021547
