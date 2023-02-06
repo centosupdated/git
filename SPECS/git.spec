@@ -97,7 +97,7 @@
 
 Name:           git
 Version:        2.31.1
-Release:        2%{?rcrev}%{?dist}.2
+Release:        3%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 URL:            https://git-scm.com/
@@ -129,7 +129,19 @@ Source99:       print-failed-test-output
 # https://bugzilla.redhat.com/490602
 Patch0:         git-cvsimport-Ignore-cvsps-2.2b1-Branches-output.patch
 # https://bugzilla.redhat.com/1956345
-Patch1:         git-2.27.0-core-crypto-hmac.patch
+Patch1:         git-2.27.0-core-crypto-hmac.patch 
+# https://bugzilla.redhat.com/2162069
+Patch2:         git-2.31.1-cve-2022-23521-cve-2022-41903.patch
+
+# https://bugzilla.redhat.com/2114531
+# tests: try harder to find open ports for apache, git, and svn
+#
+# https://github.com/tmzullinger/git/commit/aedeaaf788
+Patch3:         0001-t-lib-httpd-try-harder-to-find-a-port-for-apache.patch
+# https://github.com/tmzullinger/git/commit/16750d024c
+Patch4:         0002-t-lib-git-daemon-try-harder-to-find-a-port.patch
+# https://github.com/tmzullinger/git/commit/aa5105dc11
+Patch5:         t-lib-git-svn-try-harder-to-find-a-port-2.31.1.patch
 
 %if %{with docs}
 # pod2man is needed to build Git.3pm
@@ -1072,6 +1084,11 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Wed Jan 25 2023 Ondřej Pohořelský <opohorel@redhat.com> - 2.31.1-3
+- Fixes CVE-2022-23521 and CVE-2022-41903
+- Tests: try harder to find open ports for apache, git, and svn
+- Resolves: #2162069
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.31.1-2.2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
