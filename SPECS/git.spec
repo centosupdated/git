@@ -23,9 +23,13 @@
 %global with_desktop_vendor_tag 0
 %endif
 
+# https://fedoraproject.org/wiki/Changes/PythonMacroError
+%define __python /usr/bin/python
+
+
 Name:           git
 Version:        1.8.3.1
-Release:        23%{?dist}
+Release:        24%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -89,6 +93,30 @@ Patch24:        git-cve-2020-5260.patch
 # On top of that, there are included commit 9566231, c716fe4 and 07259e7,
 # which provides necessary plumbing.
 Patch25:        git-2.17.15-CVE-2020-11008.patch
+# Fix CVE-2022-41903: Heap overflow in `git archive`, `git log --format`
+# leading to RCE
+# https://bugzilla.redhat.com/show_bug.cgi?id=2162056
+# The fix includes all pretty and utf8 patches from Dec 9,2022:
+# https://github.com/git/git/compare/v2.30.6...v2.30.7
+Patch26:        git-cve-2022-41903.patch
+# Fix CVE-2022-23521: gitattributes parsing integer overflow
+# https://bugzilla.redhat.com/show_bug.cgi?id=2162055
+# The fix includes all attr patches from Dec 5,2022:
+# https://github.com/git/git/compare/v2.30.6...v2.30.7
+# Some of these patches heavily differ from upstream as there has been
+# a lot of changes to attribute handling in past years. For example there
+# is no internal hashmap implementation, so the patches are adapted to the old one.
+# It also includes:
+#   For plumbing:
+#     428103c convert 'invalid_attr_name()' to 'attr_name_valid()'
+#     dde843e partially backported for skip_utf8_bom()
+#     fd1d672 + 58e4e51 partially backported for warning_errno()
+#     d616fbf to catch compiler error
+#   For tests:
+#     ca8d148 + 9eb2308 + e7884b3 all partially backported for test_must_be_empty()
+#     bd482d6 partially backported to support $SQ variable
+#     c4a7bce to not crash new tests in t0003
+Patch27:        git-cve-2022-23521.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -346,6 +374,8 @@ Requires:       gnome-keyring
 %patch23 -p1
 %patch24 -p1
 %patch25 -p1
+%patch26 -p1
+%patch27 -p1
 
 chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh t/t7416-submodule-dash-url.sh t/t7417-submodule-path-url.sh
 
@@ -662,6 +692,10 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Tue Feb 21 2023 Ondřej Pohořelský <opohorel@redhat.com> - 1.8.3.1-24
+- Fixes CVE-2022-23521 and CVE-2022-41903
+- Resolves: #2162067
+
 * Mon May 25 2020 Vít Ondruch <vondruch@redhat.com> - 1.8.3.1-23
 - Prevent crafted URL containing new lines, empty host or lacks a scheme
   to cause credential leak.
