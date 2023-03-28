@@ -1,7 +1,7 @@
 diff -ur a/builtin/receive-pack.c b/builtin/receive-pack.c
---- a/builtin/receive-pack.c	2020-06-01 17:49:27.000000000 +0200
-+++ b/builtin/receive-pack.c	2020-06-15 15:28:48.149268576 +0200
-@@ -29,6 +29,8 @@
+--- a/builtin/receive-pack.c	2022-10-07 06:48:26.000000000 +0200
++++ b/builtin/receive-pack.c	2022-11-21 16:34:02.417278135 +0100
+@@ -30,6 +30,8 @@
  #include "commit-reach.h"
  #include "worktree.h"
  #include "shallow.h"
@@ -10,7 +10,7 @@ diff -ur a/builtin/receive-pack.c b/builtin/receive-pack.c
  
  static const char * const receive_pack_usage[] = {
  	N_("git receive-pack <git-dir>"),
-@@ -419,43 +421,11 @@
+@@ -528,43 +530,11 @@
  	return 0;
  }
  
@@ -57,10 +57,10 @@ diff -ur a/builtin/receive-pack.c b/builtin/receive-pack.c
  
  static char *prepare_push_cert_nonce(const char *path, timestamp_t stamp)
 diff -ur a/Makefile b/Makefile
---- a/Makefile	2020-06-01 17:49:27.000000000 +0200
-+++ b/Makefile	2020-06-15 15:00:45.212758547 +0200
-@@ -1830,6 +1830,8 @@
- 	BASIC_CFLAGS += -DHAVE_GETDELIM
+--- a/Makefile	2022-10-07 06:48:26.000000000 +0200
++++ b/Makefile	2022-11-21 16:35:56.986792752 +0100
+@@ -2008,6 +2008,8 @@
+ 	EXTLIBS += -lcrypto -lssl
  endif
  
 +EXTLIBS += -lcrypto
