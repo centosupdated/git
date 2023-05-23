@@ -29,7 +29,7 @@
 
 Name:           git
 Version:        1.8.3.1
-Release:        24%{?dist}
+Release:        25%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 Group:          Development/Tools
@@ -117,6 +117,24 @@ Patch26:        git-cve-2022-41903.patch
 #     bd482d6 partially backported to support $SQ variable
 #     c4a7bce to not crash new tests in t0003
 Patch27:        git-cve-2022-23521.patch
+# Fix CVE-2023-25652: git: by feeding specially crafted input to `git apply --reject`,
+# a path outside the working tree can be overwritten with partially controlled contents
+# https://bugzilla.redhat.com/show_bug.cgi?id=2188333
+# The fix includes apply --reject patch from Apr 18,2023
+# https://github.com/git/git/compare/v2.30.8...v2.30.9
+# The relevant commit is:
+#   9db0571 apply --reject: overwrite existing .rej symlink if it exists
+Patch28:        git-cve-2023-25652.patch
+# Fix CVE-2023-29007: git: arbitrary configuration injection when renaming or
+# deleting a section from a configuration file
+# https://bugzilla.redhat.com/show_bug.cgi?id=2188338
+# The fix includes some of section rename patch from Apr 18,2023
+# https://github.com/git/git/compare/v2.30.8...v2.30.9
+# The relevent commits are
+#   a5bb10f config: avoid fixed-sized buffer when renaming/deleting a section  
+#   3bb3d6b config.c: disallow overly-long lines in `copy_or_rename_section_in_file()`
+#   2919821 t1300: demonstrate failure when renaming sections with long lines
+Patch29:        git-cve-2023-29007.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -376,6 +394,8 @@ Requires:       gnome-keyring
 %patch25 -p1
 %patch26 -p1
 %patch27 -p1
+%patch28 -p1
+%patch29 -p1
 
 chmod a+x t/t0011-hashmap.sh t/t1307-config-blob.sh t/t4139-apply-escape.sh t/t7415-submodule-names.sh t/t7416-submodule-dash-url.sh t/t7417-submodule-path-url.sh
 
@@ -692,6 +712,10 @@ rm -rf %{buildroot}
 # No files for you!
 
 %changelog
+* Thu May 18 2023 Masahiro Matsuya <mmatsuya@redhat.com> - 1.8.3.1-25
+- Fixes CVE-2023-25652 and CVE-2023-29007
+- Resolves: #2188354, #2188365
+
 * Tue Feb 21 2023 Ondřej Pohořelský <opohorel@redhat.com> - 1.8.3.1-24
 - Fixes CVE-2022-23521 and CVE-2022-41903
 - Resolves: #2162067
